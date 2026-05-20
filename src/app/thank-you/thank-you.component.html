@@ -1,0 +1,61 @@
+<app-navbar></app-navbar>
+
+<div class="bg-romantic-glow px-4 pb-20 pt-28 sm:px-6 lg:px-10">
+  <div class="mx-auto max-w-5xl space-y-12 text-center">
+    <div class="space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.4em] text-dusk">Thank you</p>
+      <h1 class="font-serif text-4xl text-cocoa sm:text-5xl">
+        Thank you for being part of our special day
+      </h1>
+      <p class="text-base text-dusk">With love, Sam &amp; Ashi</p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-3xl border border-sand/60 bg-white p-6 text-left shadow-card">
+        <h2 class="font-serif text-2xl text-cocoa">Favorite moments</h2>
+        <p class="mt-2 text-sm text-dusk">
+          A few highlights from the celebration and our pre-shoot journey.
+        </p>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          @for (photo of highlightPhotos(); track photo.src) {
+            <div class="overflow-hidden rounded-2xl border border-sand/60 shadow-sm">
+              <img
+                class="h-36 w-full object-cover"
+                [ngSrc]="photo.src"
+                [alt]="photo.alt"
+                width="600"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-sand/60 bg-white p-6 text-left shadow-card">
+        <h2 class="font-serif text-2xl text-cocoa">Kind words</h2>
+        <p class="mt-2 text-sm text-dusk">Messages we will treasure forever.</p>
+
+        @if (isLoading()) {
+          <div class="mt-6 space-y-3">
+            <div class="h-4 w-full animate-pulse rounded bg-sand/60"></div>
+            <div class="h-4 w-5/6 animate-pulse rounded bg-sand/60"></div>
+            <div class="h-4 w-4/6 animate-pulse rounded bg-sand/60"></div>
+          </div>
+        } @else {
+          <div class="mt-6 space-y-4">
+            @for (wish of wishes(); track wish._id ?? wish.name) {
+              <div class="rounded-2xl border border-sand/60 bg-ivory px-4 py-3">
+                <p class="text-sm font-semibold text-cocoa">{{ wish.name }}</p>
+                <p class="mt-1 text-sm text-dusk">{{ wish.message }}</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

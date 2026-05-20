@@ -1,0 +1,47 @@
+<div class="min-h-screen bg-romantic-glow">
+  <div class="mx-auto grid max-w-6xl gap-6 px-4 py-10 lg:grid-cols-[240px_1fr]">
+    <aside class="rounded-3xl border border-sand/60 bg-white/90 p-6 shadow-card">
+      <div class="space-y-1">
+        <p class="text-xs font-semibold uppercase tracking-[0.4em] text-dusk">Samashi</p>
+        <h2 class="font-serif text-2xl text-cocoa">Admin</h2>
+      </div>
+
+      <nav class="mt-8 space-y-2 text-sm font-semibold uppercase tracking-[0.2em]">
+        <a
+          class="flex items-center justify-between rounded-2xl px-3 py-3 text-dusk transition hover:bg-sand/40 hover:text-cocoa"
+          routerLink="/app/dashboard"
+          routerLinkActive="bg-sand/50 text-cocoa"
+        >
+          Dashboard
+        </a>
+        <a
+          class="flex items-center justify-between rounded-2xl px-3 py-3 text-dusk transition hover:bg-sand/40 hover:text-cocoa"
+          routerLink="/app/preshoot"
+          routerLinkActive="bg-sand/50 text-cocoa"
+        >
+          Pre-shoot
+        </a>
+        <a
+          class="flex items-center justify-between rounded-2xl px-3 py-3 text-dusk transition hover:bg-sand/40 hover:text-cocoa"
+          routerLink="/app/guest-uploads"
+          routerLinkActive="bg-sand/50 text-cocoa"
+        >
+          Guest Uploads
+        </a>
+      </nav>
+
+      <button
+        class="mt-10 w-full rounded-full border border-gold px-4 py-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold transition hover:bg-gold hover:text-white"
+        type="button"
+        (click)="logout()"
+        routerLink="/app/login"
+      >
+        Logout
+      </button>
+    </aside>
+
+    <section class="rounded-3xl border border-sand/60 bg-white/90 p-6 shadow-card">
+      <router-outlet></router-outlet>
+    </section>
+  </div>
+</div>

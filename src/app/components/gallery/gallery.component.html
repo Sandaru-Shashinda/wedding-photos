@@ -1,0 +1,81 @@
+<div class="space-y-8">
+  <div class="text-center">
+    <p class="text-xs font-semibold uppercase tracking-[0.4em] text-dusk">Pre-shoot Gallery</p>
+    <h2 class="mt-3 font-serif text-3xl text-cocoa sm:text-4xl">Captured moments</h2>
+    <p class="mt-3 text-base text-dusk">
+      A few highlights from our pre-shoot sessions, filled with gentle light and joyful smiles.
+    </p>
+  </div>
+
+  @if (isLoading()) {
+    <div class="rounded-3xl border border-sand/60 bg-ivory p-6 text-sm text-dusk shadow-card">
+      Loading pre-shoot gallery...
+    </div>
+  } @else if (errorMessage()) {
+    <div class="rounded-3xl border border-sand/60 bg-ivory p-6 text-sm text-dusk shadow-card">
+      {{ errorMessage() }}
+    </div>
+  } @else if (items().length === 0) {
+    <div class="rounded-3xl border border-sand/60 bg-ivory p-6 text-sm text-dusk shadow-card">
+      No pre-shoot media uploaded yet.
+    </div>
+  } @else {
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      @for (item of items(); track item.id) {
+        <button
+          class="group relative overflow-hidden rounded-3xl border border-sand/60 bg-white shadow-card"
+          type="button"
+          (click)="open(item)"
+        >
+          @if (item.fileType === 'video') {
+            <video class="h-64 w-full object-cover" [src]="item.url" muted playsinline></video>
+          } @else {
+            <img
+              class="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
+              [src]="item.url"
+              [alt]="item.alt"
+              loading="lazy"
+              decoding="async"
+            />
+          }
+          <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
+        </button>
+      }
+    </div>
+  }
+</div>
+
+@if (selectedItem(); as item) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4"
+    (click)="close()"
+  >
+    <div
+      class="relative max-h-[85vh] w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-soft"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        class="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-cocoa shadow-card"
+        type="button"
+        aria-label="Close image"
+        (click)="close()"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="h-5 w-5"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" />
+        </svg>
+      </button>
+      @if (item.fileType === 'video') {
+        <video class="h-full w-full object-contain" [src]="item.url" controls autoplay></video>
+      } @else {
+        <img class="h-full w-full object-cover" [src]="item.url" [alt]="item.alt" />
+      }
+    </div>
+  </div>
+}

@@ -1,0 +1,33 @@
+<app-navbar></app-navbar>
+
+<div class="bg-romantic-glow pt-20">
+  <main class="mx-auto flex max-w-6xl flex-col gap-20 px-4 pb-24 sm:px-6 lg:px-8">
+    <section id="home" class="reveal pt-6" appRevealOnScroll>
+      <app-landing></app-landing>
+    </section>
+
+    <section id="details" class="reveal" appRevealOnScroll>
+      <app-wedding-details></app-wedding-details>
+    </section>
+
+    <!-- <section id="gallery" class="reveal" appRevealOnScroll>
+      <app-gallery></app-gallery>
+    </section> -->
+
+
+    <section id="guest-photos" class="reveal" appRevealOnScroll>
+      <div class="grid gap-8 lg:grid-cols-1">
+        <app-upload-photo></app-upload-photo>
+        <app-guest-gallery></app-guest-gallery>
+      </div>
+    </section>
+
+
+    <section id="wishes" class="reveal" appRevealOnScroll>
+      <app-wishes></app-wishes>
+    </section>
+
+  </main>
+
+  <app-footer class="reveal" appRevealOnScroll></app-footer>
+</div>

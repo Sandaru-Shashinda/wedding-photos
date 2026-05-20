@@ -1,0 +1,65 @@
+<div class="space-y-8">
+  <div>
+    <p class="text-xs font-semibold uppercase tracking-[0.4em] text-dusk">Dashboard</p>
+    <h1 class="mt-2 font-serif text-3xl text-cocoa">Overview</h1>
+    <p class="mt-2 text-sm text-dusk">A quick glance at your wedding media library.</p>
+  </div>
+
+  @if (isLoading()) {
+    <div class="rounded-3xl border border-sand/60 bg-ivory p-6 text-sm text-dusk shadow-card">
+      Loading dashboard...
+    </div>
+  } @else if (errorMessage()) {
+    <div class="rounded-3xl border border-sand/60 bg-ivory p-6 text-sm text-dusk shadow-card">
+      {{ errorMessage() }}
+    </div>
+  } @else {
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div class="rounded-2xl border border-sand/60 bg-ivory p-4 text-center shadow-card">
+        <p class="text-xs uppercase tracking-[0.3em] text-dusk">Pre-shoot</p>
+        <p class="mt-2 font-serif text-2xl text-cocoa">{{ totalPreshoot() }}</p>
+      </div>
+      <div class="rounded-2xl border border-sand/60 bg-ivory p-4 text-center shadow-card">
+        <p class="text-xs uppercase tracking-[0.3em] text-dusk">Guest Uploads</p>
+        <p class="mt-2 font-serif text-2xl text-cocoa">{{ totalGuestUploads() }}</p>
+      </div>
+      <div class="rounded-2xl border border-sand/60 bg-ivory p-4 text-center shadow-card">
+        <p class="text-xs uppercase tracking-[0.3em] text-dusk">Videos</p>
+        <p class="mt-2 font-serif text-2xl text-cocoa">{{ totalVideos() }}</p>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-sand/60 bg-ivory p-6 shadow-card">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.3em] text-dusk">Recent</p>
+          <h2 class="mt-2 font-serif text-2xl text-cocoa">Latest uploads</h2>
+        </div>
+      </div>
+
+      @if (recentUploads().length === 0) {
+        <p class="mt-4 text-sm text-dusk">No uploads yet.</p>
+      } @else {
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          @for (item of recentUploads(); track item.id) {
+            <div class="flex items-center gap-4 rounded-2xl border border-sand/60 bg-white p-3">
+              <div class="h-16 w-16 overflow-hidden rounded-2xl border border-sand/60">
+                @if (item.fileType === 'video') {
+                  <video class="h-16 w-16 object-cover" [src]="item.fileUrl" muted></video>
+                } @else {
+                  <img class="h-16 w-16 object-cover" [src]="item.fileUrl" [alt]="item.label" />
+                }
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-cocoa">{{ item.label }}</p>
+                <p class="text-xs uppercase tracking-[0.2em] text-dusk">
+                  {{ item.createdAt | date: 'mediumDate' }}
+                </p>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

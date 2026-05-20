@@ -1,0 +1,53 @@
+<div class="space-y-8">
+  <div>
+    <p class="text-xs font-semibold uppercase tracking-[0.4em] text-dusk">Guest Uploads</p>
+    <h1 class="mt-2 font-serif text-3xl text-cocoa">Guest media</h1>
+    <p class="mt-2 text-sm text-dusk">Review and remove guest submissions.</p>
+  </div>
+
+  @if (isLoading()) {
+    <div class="rounded-3xl border border-sand/60 bg-ivory p-6 text-sm text-dusk shadow-card">
+      Loading guest uploads...
+    </div>
+  } @else if (errorMessage()) {
+    <div class="rounded-3xl border border-sand/60 bg-ivory p-6 text-sm text-dusk shadow-card">
+      {{ errorMessage() }}
+    </div>
+  } @else if (uploads().length === 0) {
+    <div class="rounded-3xl border border-sand/60 bg-ivory p-6 text-sm text-dusk shadow-card">
+      No guest uploads yet.
+    </div>
+  } @else {
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      @for (upload of uploads(); track upload._id ?? upload.url) {
+        <div class="overflow-hidden rounded-3xl border border-sand/60 bg-white shadow-card">
+          @if (upload.fileType === 'video') {
+            <video class="h-56 w-full object-cover" [src]="upload.url" controls></video>
+          } @else {
+            <img class="h-56 w-full object-cover" [src]="upload.url" [alt]="upload.uploadedBy" />
+          }
+          <div class="space-y-3 px-4 py-4">
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-sm font-semibold text-cocoa">{{ upload.uploadedBy }}</p>
+              <p class="text-xs uppercase tracking-[0.2em] text-dusk">
+                {{ upload.createdAt | date: 'mediumDate' }}
+              </p>
+            </div>
+            <div class="flex items-center justify-between">
+              <p class="text-xs uppercase tracking-[0.2em] text-dusk">
+                {{ upload.fileType ?? 'image' }}
+              </p>
+              <button
+                class="rounded-full border border-red-500 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-red-600 transition hover:bg-red-600 hover:text-white"
+                type="button"
+                (click)="remove(upload)"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

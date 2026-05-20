@@ -1,0 +1,86 @@
+<div class="relative overflow-hidden rounded-3xl bg-white/80 shadow-soft">
+  <div
+    class="absolute inset-0 bg-cover bg-center"
+    [style.backgroundImage]="'url(' + heroImageUrl + ')'"
+  ></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-white/80 via-white/70 to-white/95"></div>
+
+  <div class="relative z-10 grid gap-10 px-6 py-14 sm:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:px-14">
+    <div class="space-y-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.4em] text-dusk">
+        Moments with Sam & Ashi
+      </p>
+      <div class="space-y-3">
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-cocoa">Our Journey Together</h1>
+        <p class="text-lg font-semibold tracking-[0.3em] text-gold">Sam &amp; Ashi</p>
+        <p class="text-base leading-relaxed text-dusk">
+          A timeless story of love, connection, and cherished moments. As we begin this new chapter
+          hand in hand, we would be honored to celebrate our special day with you.
+        </p>
+      </div>
+
+      <p class="text-xs font-semibold uppercase tracking-[0.28em] text-dusk">{{ countdownLabel() }}</p>
+
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-2xl bg-white/90 p-4 text-center shadow-card">
+          <p class="text-2xl font-serif text-cocoa">{{ countdown().days }}</p>
+          <p class="text-xs uppercase tracking-[0.2em] text-dusk">Days</p>
+        </div>
+        <div class="rounded-2xl bg-white/90 p-4 text-center shadow-card">
+          <p class="text-2xl font-serif text-cocoa">{{ countdown().hours }}</p>
+          <p class="text-xs uppercase tracking-[0.2em] text-dusk">Hours</p>
+        </div>
+        <div class="rounded-2xl bg-white/90 p-4 text-center shadow-card">
+          <p class="text-2xl font-serif text-cocoa">{{ countdown().minutes }}</p>
+          <p class="text-xs uppercase tracking-[0.2em] text-dusk">Minutes</p>
+        </div>
+        <div class="rounded-2xl bg-white/90 p-4 text-center shadow-card">
+          <p class="text-2xl font-serif text-cocoa">{{ countdown().seconds }}</p>
+          <p class="text-xs uppercase tracking-[0.2em] text-dusk">Seconds</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-center sm:text-left">
+        <button
+          class="w-full rounded-full bg-cocoa px-6 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white shadow-card transition hover:bg-gold hover:shadow-[0_0_24px_rgba(198,165,106,0.45)] sm:w-auto"
+          type="button"
+          (click)="scrollToDetails()"
+        >
+          View Details
+        </button>
+        <!-- <p class="w-full text-sm font-semibold uppercase tracking-[0.28em] text-dusk sm:w-auto">
+          21st May 2026
+        </p> -->
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-between gap-6">
+      <div class="rounded-3xl bg-white/90 p-5 text-center shadow-card">
+        <p class="text-xs uppercase tracking-[0.35em] text-dusk">Wedding Date</p>
+        <p class="mt-2 font-serif text-3xl text-cocoa">21st May 2026</p>
+        <p class="text-sm uppercase tracking-[0.3em] text-gold">Avenra Beach Hotel</p>
+      </div>
+
+      <!-- <div class="rounded-3xl border border-sand/60 bg-white/85 p-5 text-center shadow-card">
+        <p class="text-[0.55rem] font-semibold uppercase tracking-[0.35em] text-dusk">
+          Upload Memories
+        </p>
+        <div class="mt-3 flex items-center justify-center">
+          <app-qr-code [url]="uploadUrl" label="Scan to upload"></app-qr-code>
+        </div>
+      </div> -->
+
+      <div class="overflow-hidden rounded-3xl border border-sand/60 bg-white/80 shadow-card">
+        <img
+          class="h-full w-full object-cover"
+          ngSrc="https://res.cloudinary.com/denea8v73/image/upload/v1779170639/WhatsApp_Image_2026-05-19_at_11.33.26_AM_iqowzx.jpg"
+          alt="Sam and Ashi pre-shoot"
+          width="900"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </div>
+</div>

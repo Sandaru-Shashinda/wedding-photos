@@ -1,0 +1,78 @@
+<div class="space-y-8">
+  <div>
+    <p class="text-xs font-semibold uppercase tracking-[0.4em] text-dusk">Pre-shoot</p>
+    <h1 class="mt-2 font-serif text-3xl text-cocoa">Official media</h1>
+    <p class="mt-2 text-sm text-dusk">Upload and manage pre-shoot photos and videos.</p>
+  </div>
+
+  <div class="rounded-3xl border border-sand/60 bg-ivory p-6 shadow-card">
+    <div class="flex flex-col gap-4">
+      <input
+        type="file"
+        multiple
+        accept="image/jpeg,image/png,image/webp,video/mp4"
+        class="w-full rounded-2xl border border-sand/70 bg-white px-4 py-3 text-sm text-cocoa shadow-sm"
+        (change)="handleFiles($event)"
+      />
+      @if (previews().length > 0) {
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          @for (preview of previews(); track preview.url) {
+            <div class="overflow-hidden rounded-2xl border border-sand/60 bg-white shadow-sm">
+              @if (preview.type === 'video') {
+                <video class="h-40 w-full object-cover" [src]="preview.url" muted></video>
+              } @else {
+                <img class="h-40 w-full object-cover" [src]="preview.url" alt="Preview" />
+              }
+            </div>
+          }
+        </div>
+      }
+      <button
+        class="w-full rounded-full bg-cocoa px-6 py-3 text-xs font-semibold uppercase tracking-[0.25em] text-white shadow-card transition hover:bg-gold hover:shadow-[0_0_24px_rgba(198,165,106,0.45)] disabled:opacity-70 sm:w-auto"
+        type="button"
+        [disabled]="isUploading()"
+        (click)="upload()"
+      >
+        @if (isUploading()) { Uploading... } @else { Upload Files }
+      </button>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <div class="rounded-3xl border border-sand/60 bg-ivory p-6 text-sm text-dusk shadow-card">
+      Loading pre-shoot media...
+    </div>
+  } @else if (errorMessage()) {
+    <div class="rounded-3xl border border-sand/60 bg-ivory p-6 text-sm text-dusk shadow-card">
+      {{ errorMessage() }}
+    </div>
+  } @else if (items().length === 0) {
+    <div class="rounded-3xl border border-sand/60 bg-ivory p-6 text-sm text-dusk shadow-card">
+      No pre-shoot files uploaded yet.
+    </div>
+  } @else {
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      @for (item of items(); track item._id ?? item.fileUrl) {
+        <div class="overflow-hidden rounded-3xl border border-sand/60 bg-white shadow-card">
+          @if (item.fileType === 'video') {
+            <video class="h-56 w-full object-cover" [src]="item.fileUrl" controls></video>
+          } @else {
+            <img class="h-56 w-full object-cover" [src]="item.fileUrl" [alt]="'Preshoot file'" />
+          }
+          <div class="flex items-center justify-between gap-3 px-4 py-4">
+            <p class="text-xs uppercase tracking-[0.2em] text-dusk">
+              {{ item.createdAt | date: 'mediumDate' }}
+            </p>
+            <button
+              class="rounded-full border border-red-500 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-red-600 transition hover:bg-red-600 hover:text-white"
+              type="button"
+              (click)="remove(item)"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,95 @@
+<header [class]="headerClass()">
+  <nav
+    class="relative mx-auto grid h-16 max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-4 px-4 sm:px-6 lg:px-8"
+  >
+    <button
+      class="inline-flex items-center transition hover:opacity-90"
+      type="button"
+      (click)="scrollTo('home')"
+      aria-label="Go to home"
+    >
+      <img
+        src="https://res.cloudinary.com/denea8v73/image/upload/v1779213609/IMG_3405_agtoa5.png"
+        alt="Samashi logo"
+        class="h-10 w-auto sm:h-11"
+      />
+    </button>
+
+    <div
+      class="hidden items-center justify-center gap-6 text-xs font-semibold uppercase tracking-[0.2em] md:flex"
+    >
+      <button class="text-dusk hover:text-cocoa" type="button" (click)="scrollTo('home')">
+        Home
+      </button>
+      <button class="text-dusk hover:text-cocoa" type="button" (click)="scrollTo('details')">
+        Details
+      </button>
+      <!-- <button
+        class="text-dusk hover:text-cocoa"
+        type="button"
+        (click)="scrollTo('gallery')"
+      >
+        Pre-shoot
+      </button> -->
+      <button class="text-dusk hover:text-cocoa" type="button" (click)="scrollTo('guest-photos')">
+        Guest Photos
+      </button>
+      <button class="text-dusk hover:text-cocoa" type="button" (click)="scrollTo('wishes')">
+        Wishes
+      </button>
+    </div>
+
+    <!-- <a
+      class="hidden rounded-full border border-gold px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-gold transition hover:bg-gold hover:text-white hover:shadow-[0_0_18px_rgba(198,165,106,0.35)] md:inline-flex"
+      href="/slideshow"
+    >
+      Start Slideshow
+    </a> -->
+
+    <button
+      class="absolute right-4 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-full border border-sand bg-white/80 p-2 text-cocoa shadow-sm transition hover:border-gold md:hidden"
+      type="button"
+      aria-label="Open navigation menu"
+      (click)="toggleMenu()"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        class="h-5 w-5"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+  </nav>
+
+  @if (isMenuOpen()) {
+    <div class="border-t border-sand/60 bg-white/95 px-6 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-semibold uppercase tracking-[0.18em]">
+        <button class="text-dusk hover:text-cocoa" type="button" (click)="scrollTo('home')">
+          Home
+        </button>
+        <button class="text-dusk hover:text-cocoa" type="button" (click)="scrollTo('details')">
+          Details
+        </button>
+        <!-- <button class="text-dusk hover:text-cocoa" type="button" (click)="scrollTo('gallery')">
+          Pre-shoot
+        </button> -->
+        <button class="text-dusk hover:text-cocoa" type="button" (click)="scrollTo('guest-photos')">
+          Guest Photos
+        </button>
+        <button class="text-dusk hover:text-cocoa" type="button" (click)="scrollTo('wishes')">
+          Wishes
+        </button>
+        <!-- <a
+          class="rounded-full border border-gold px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-gold transition hover:bg-gold hover:text-white"
+          href="/slideshow"
+        >
+          Start Slideshow
+        </a> -->
+      </div>
+    </div>
+  }
+</header>

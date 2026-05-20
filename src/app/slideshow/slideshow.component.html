@@ -1,0 +1,81 @@
+<div class="relative min-h-screen bg-cocoa text-white">
+  @if (isLoading()) {
+    <div class="flex min-h-screen items-center justify-center text-sm tracking-[0.3em]">
+      Loading slideshow...
+    </div>
+  } @else if (errorMessage()) {
+    <div class="flex min-h-screen items-center justify-center text-sm tracking-[0.3em]">
+      {{ errorMessage() }}
+    </div>
+  } @else {
+    @if (slides().length > 0) {
+      <div class="absolute inset-0">
+        @if (slides()[currentIndex()].fileType === 'video') {
+          <video
+            class="h-full w-full object-cover slideshow-fade"
+            [src]="slides()[currentIndex()].url"
+            autoplay
+            muted
+            loop
+            playsinline
+          ></video>
+        } @else {
+          <img
+            class="h-full w-full object-cover slideshow-fade"
+            [src]="slides()[currentIndex()].url"
+            [alt]="slides()[currentIndex()].caption"
+          />
+        }
+        <div class="absolute inset-0 bg-black/40"></div>
+      </div>
+
+      <div class="relative z-10 flex min-h-screen flex-col justify-between px-6 py-8 sm:px-10">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-semibold uppercase tracking-[0.4em] text-white/80">Samashi Live</p>
+          <div class="flex items-center gap-3">
+            <button
+              class="rounded-full border border-white/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white transition hover:border-gold hover:text-gold"
+              type="button"
+              (click)="togglePlay()"
+            >
+              @if (isPlaying()) { Pause } @else { Play }
+            </button>
+            <button
+              class="rounded-full border border-white/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white transition hover:border-gold hover:text-gold"
+              type="button"
+              (click)="toggleFullscreen()"
+            >
+              @if (isFullscreen()) { Exit } @else { Fullscreen }
+            </button>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <p class="text-lg font-serif text-white sm:text-2xl">
+            {{ slides()[currentIndex()].caption }}
+          </p>
+          <div class="mt-6 flex items-center justify-center gap-4">
+            <button
+              class="rounded-full border border-white/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white transition hover:border-gold hover:text-gold"
+              type="button"
+              (click)="previous()"
+            >
+              Prev
+            </button>
+            <button
+              class="rounded-full border border-white/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white transition hover:border-gold hover:text-gold"
+              type="button"
+              (click)="next()"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="flex min-h-screen items-center justify-center text-sm tracking-[0.3em]">
+        No photos available yet.
+      </div>
+    }
+  }
+</div>
